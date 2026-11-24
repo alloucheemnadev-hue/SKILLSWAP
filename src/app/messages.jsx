@@ -1,5 +1,8 @@
 
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   ScrollView,
   StyleSheet,
@@ -7,15 +10,119 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import BottomNavigation from '../components/BottomNavigation';
 
-const conversations = [
-  { id: 1, name: 'Ahmed', message: 'Salut ! Je peux t’aider avec Python.', time: '10:30' },
-  { id: 2, name: 'Sarah', message: 'Merci pour notre échange !', time: 'Hier' },
-  { id: 3, name: 'Mariem', message: 'On peut programmer un rendez-vous ?', time: 'Lundi' },
-];
+import BottomNavigation from '../components/BottomNavigation';
+import { supabase } from '../services/supabase';
 
 export default function MessagesScreen() {
+  const router = useRouter();
+
+  const [conversations, setConversations] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadConversations();
+  }, []);
+
+  const loadConversations = async () => {
+    try {
+      setLoading(true);
+
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError) throw userError;
+
+      if (!user) {
+        setConversations([]);
+        return;
+      }
+
+      const { data: conversationData, error: conversationError } =
+        await supabase
+          .from('conversations')
+          .select('id, request_id, user1_id, user2_id, created_at')
+          .order('created_at', { ascending: false });
+
+      if (conversationError) throw conversationError;
+
+      if (!conversationData || conversationData.length === 0) {
+        setConversations([]);
+        return;
+      }
+
+      const otherUserIds = [
+        ...new Set(
+          conversationData
+            .map((conversation) =>
+              conversation.user1_id === user.id
+                ? conversation.user2_id
+                : conversation.user1_id
+            )
+            .filter(Boolean)
+        ),
+      ];
+
+      const { data: profiles, error: profilesError } = await supabase
+        .from('public_profiles')
+        .select('id, full_name')
+        .in('id', otherUserIds);
+
+      if (profilesError) throw profilesError;
+
+      const conversationIds = conversationData.map((item) => item.id);
+
+      const { data: messages, error: messagesError } = await supabase
+        .from('messages')
+        .select('conversation_id, sender_id, content, created_at')
+        .in('conversation_id', conversationIds)
+        .order('created_at', { ascending: false });
+
+      if (messagesError) throw messagesError;
+
+      const formattedConversations = conversationData.map((conversation) => {
+        const otherUserId =
+          conversation.user1_id === user.id
+            ? conversation.user2_id
+            : conversation.user1_id;
+
+        const profile = profiles?.find((item) => item.id === otherUserId);
+
+        const lastMessage = messages?.find(
+          (item) => item.conversation_id === conversation.id
+        );
+
+        return {
+          id: conversation.id,
+          name: profile?.full_name || 'Étudiant',
+          message: lastMessage?.content || 'Commencez votre conversation',
+          time: lastMessage
+            ? new Date(lastMessage.created_at).toLocaleDateString('fr-FR')
+            : '',
+        };
+      });
+
+      setConversations(formattedConversations);
+    } catch (error) {
+      console.log('Erreur messages :', error.message);
+      Alert.alert('Erreur', 'Impossible de charger les conversations.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const openConversation = (conversation) => {
+    router.push({
+      pathname: '/chat',
+      params: {
+        conversationId: conversation.id,
+        otherName: conversation.name,
+      },
+    });
+  };
+
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -24,33 +131,36 @@ export default function MessagesScreen() {
           Discute avec les autres étudiants.
         </Text>
 
-        {conversations.map((conversation) => (
-          <TouchableOpacity
-            key={conversation.id}
-            style={styles.card}
-            onPress={() =>
-              Alert.alert(
-                'Conversation',
-                'La messagerie sera connectée à Supabase dans une prochaine étape.'
-              )
-            }
-          >
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>
-                {conversation.name.charAt(0)}
-              </Text>
-            </View>
+        {loading ? (
+          <ActivityIndicator size="large" color="#2563EB" />
+        ) : conversations.length === 0 ? (
+          <Text style={styles.empty}>
+            Aucune conversation pour le moment.
+          </Text>
+        ) : (
+          conversations.map((conversation) => (
+            <TouchableOpacity
+              key={conversation.id}
+              style={styles.card}
+              onPress={() => openConversation(conversation)}
+            >
+              <View style={styles.avatar}>
+                <Text style={styles.avatarText}>
+                  {conversation.name.charAt(0).toUpperCase()}
+                </Text>
+              </View>
 
-            <View style={styles.details}>
-              <Text style={styles.name}>{conversation.name}</Text>
-              <Text style={styles.message} numberOfLines={1}>
-                {conversation.message}
-              </Text>
-            </View>
+              <View style={styles.details}>
+                <Text style={styles.name}>{conversation.name}</Text>
+                <Text style={styles.message} numberOfLines={1}>
+                  {conversation.message}
+                </Text>
+              </View>
 
-            <Text style={styles.time}>{conversation.time}</Text>
-          </TouchableOpacity>
-        ))}
+              <Text style={styles.time}>{conversation.time}</Text>
+            </TouchableOpacity>
+          ))
+        )}
       </ScrollView>
 
       <BottomNavigation />
@@ -86,4 +196,5 @@ const styles = StyleSheet.create({
   name: { fontWeight: 'bold', color: '#172554' },
   message: { color: '#64748B', marginTop: 5, fontSize: 12 },
   time: { fontSize: 11, color: '#94A3B8' },
+  empty: { textAlign: 'center', color: '#64748B', marginTop: 40 },
 });
