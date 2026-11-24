@@ -4,11 +4,11 @@ import { usePathname, useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const tabs = [
-  { name: 'Accueil', icon: 'home-outline', route: '/' },
-  { name: 'Explorer', icon: 'search-outline', route: '/explore' },
-  { name: 'Ajouter', icon: 'add-circle-outline', route: '/add-skill' },
-  { name: 'Échanges', icon: 'calendar-outline', route: '/exchanges' },
-  { name: 'Profil', icon: 'person-outline', route: '/profile' },
+  { name: 'Accueil', route: '/', icon: 'home-outline' },
+  { name: 'Explorer', route: '/explore', icon: 'search-outline' },
+  { name: 'Ajouter', route: '/add-skill', icon: 'add-circle-outline' },
+  { name: 'Échanges', route: '/exchanges', icon: 'swap-horizontal-outline' },
+  { name: 'Profil', route: '/profile', icon: 'person-outline' },
 ];
 
 export default function BottomNavigation() {
@@ -24,12 +24,12 @@ export default function BottomNavigation() {
           <TouchableOpacity
             key={tab.route}
             style={styles.tab}
-            onPress={() => router.push(tab.route as any)}
+            onPress={() => router.push(tab.route)}
           >
             <Ionicons
-              name={tab.icon as any}
+              name={tab.icon}
               size={23}
-              color={active ? '#7556D8' : '#92929D'}
+              color={active ? '#2563EB' : '#64748B'}
             />
             <Text style={[styles.label, active && styles.activeLabel]}>
               {tab.name}
@@ -48,21 +48,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#EEEEF2',
+    borderTopColor: '#E2E8F0',
     paddingVertical: 12,
-    paddingBottom: 16,
   },
   tab: {
     alignItems: 'center',
-    gap: 4,
     flex: 1,
   },
   label: {
     fontSize: 10,
-    color: '#92929D',
+    color: '#64748B',
+    marginTop: 4,
   },
   activeLabel: {
-    color: '#7556D8',
-    fontWeight: '700',
+    color: '#2563EB',
+    fontWeight: 'bold',
   },
 });
