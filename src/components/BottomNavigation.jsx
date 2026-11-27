@@ -65,3 +65,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+<TouchableOpacity onPress={() => router.push('/complaints')}>
+  <Text>Réclamations</Text>
+</TouchableOpacity>

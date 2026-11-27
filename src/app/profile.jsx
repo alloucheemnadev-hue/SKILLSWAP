@@ -231,6 +231,13 @@ export default function ProfileScreen() {
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
 
+<TouchableOpacity
+  style={styles.item}
+  onPress={() => router.push('/complaints')}
+>
+  <Text style={styles.itemText}>Mes réclamations</Text>
+  <Text style={styles.arrow}>›</Text>
+</TouchableOpacity>
         <TouchableOpacity
           style={styles.logout}
           onPress={handleLogout}

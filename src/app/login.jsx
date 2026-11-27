@@ -1,4 +1,3 @@
-
 import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -7,8 +6,9 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  View
 } from 'react-native';
+
 import { supabase } from '../services/supabase';
 
 export default function LoginScreen() {
@@ -32,37 +32,34 @@ export default function LoginScreen() {
       const { data, error } =
         await supabase.auth.signInWithPassword({
           email: email.trim().toLowerCase(),
-          password: password,
+          password,
         });
 
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
 
       if (!data.user) {
-        setMessage('Impossible de récupérer ton compte.');
-        return;
+        throw new Error('Impossible de récupérer ton compte.');
       }
 
-      // Vérifier le profil de l'utilisateur
       const { data: profile, error: profileError } =
         await supabase
           .from('profiles')
-          .select('*')
+          .select('role')
           .eq('id', data.user.id)
           .single();
 
-      if (profileError) {
-        setMessage(
-          'Connexion réussie, mais profil introuvable : ' +
-          profileError.message
+      if (profileError || !profile) {
+        await supabase.auth.signOut();
+        throw new Error(
+          'Profil introuvable. Contacte l’administrateur.'
         );
-        return;
       }
 
-      // Redirection vers l'espace personnel
-      router.replace('/');
-
+      if (profile.role === 'admin') {
+        router.replace('/admin/dashboard');
+      } else {
+        router.replace('/explore');
+      }
     } catch (error) {
       setMessage(error.message || 'Erreur de connexion.');
     } finally {
@@ -73,18 +70,21 @@ export default function LoginScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.logo}>SkillSwap</Text>
+
       <Text style={styles.title}>Bienvenue !</Text>
+
       <Text style={styles.subtitle}>
-        Connecte-toi à ton compte.
+        Connecte-toi pour accéder à ton espace.
       </Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Adresse email"
+        placeholder="Adresse e-mail"
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoCapitalize="none"
+        autoCorrect={false}
       />
 
       <TextInput
@@ -112,7 +112,10 @@ export default function LoginScreen() {
       )}
 
       <View style={styles.footer}>
-        <Text>Pas encore de compte ? </Text>
+        <Text style={styles.footerText}>
+          Pas encore de compte ?
+        </Text>
+
         <Link href="/register" style={styles.link}>
           S'inscrire
         </Link>
@@ -173,7 +176,12 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
+    alignItems: 'center',
     marginTop: 25,
+    gap: 5,
+  },
+  footerText: {
+    color: '#475569',
   },
   link: {
     color: '#2563EB',
