@@ -12,6 +12,7 @@ export default function RootLayout() {
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
 
+  // Vérifier la session Supabase
   useEffect(() => {
     let mounted = true;
 
@@ -21,7 +22,7 @@ export default function RootLayout() {
       if (!mounted) return;
 
       if (error) {
-        console.log(error.message);
+        console.log('Erreur session:', error.message);
       }
 
       setSession(data?.session || null);
@@ -43,24 +44,26 @@ export default function RootLayout() {
     };
   }, []);
 
-  useEffect(() => {
-    if (checking) return;
-    if (segments.length === 0) return;
+  // Protection des routes et redirections
+  // Protection des routes
+useEffect(() => {
+  if (checking || segments.length === 0) return;
 
-    const firstSegment = segments[0];
-    const secondSegment = segments[1];
+  const firstSegment = segments[0];
+  const secondSegment = segments[1];
 
-    const isPublicPage =
-      firstSegment === 'index' ||
-      firstSegment === 'login' ||
-      firstSegment === 'register' ||
-      (firstSegment === 'admin' && secondSegment === 'login');
+  const isPublicPage =
+    firstSegment === 'index' ||
+    firstSegment === 'login' ||
+    firstSegment === 'register' ||
+    (firstSegment === 'admin' && secondSegment === 'login');
 
-    if (!session && !isPublicPage) {
-      router.replace('/login');
-    }
-  }, [session, checking, segments]);
+  // Utilisateur non connecté : accès uniquement aux pages publiques
+  if (!session && !isPublicPage) {
+    router.replace('/login');
+  }
 
+}, [session, checking, segments]);
   if (checking) {
     return (
       <View
@@ -79,23 +82,31 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
+
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      >
         <Stack.Screen name="index" />
         <Stack.Screen name="login" />
         <Stack.Screen name="register" />
+
         <Stack.Screen name="explore" />
         <Stack.Screen name="add-skill" />
         <Stack.Screen name="exchanges" />
         <Stack.Screen name="messages" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="complaints" />
+
         <Stack.Screen name="admin/login" />
         <Stack.Screen name="admin/dashboard" />
         <Stack.Screen name="admin/complaints" />
         <Stack.Screen name="admin/students" />
-<Stack.Screen name="admin/skills" />
-<Stack.Screen name="admin/exchanges" />
-<Stack.Screen name="admin/settings" />
+        <Stack.Screen name="admin/skills" />
+        <Stack.Screen name="admin/exchanges" />
+        <Stack.Screen name="admin/settings" />
       </Stack>
     </>
   );

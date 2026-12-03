@@ -1,4 +1,4 @@
-
+import BackButton from '../components/BackButton';
 import { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -102,6 +102,8 @@ export default function ComplaintsScreen() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
+            <BackButton />
+
         <Text style={styles.title}>Mes réclamations</Text>
 
         <Text style={styles.subtitle}>

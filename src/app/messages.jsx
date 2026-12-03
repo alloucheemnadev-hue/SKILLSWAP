@@ -1,4 +1,4 @@
-
+import BackButton from '../components/BackButton';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
@@ -126,6 +126,8 @@ export default function MessagesScreen() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
+            <BackButton />
+
         <Text style={styles.title}>Messages</Text>
         <Text style={styles.subtitle}>
           Discute avec les autres étudiants.

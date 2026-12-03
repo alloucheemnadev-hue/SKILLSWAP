@@ -1,4 +1,4 @@
-
+import BackButton from '../components/BackButton';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -185,6 +185,8 @@ export default function ExchangesScreen() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
+            <BackButton />
+
         <Text style={styles.title}>Mes échanges</Text>
 
         <Text style={styles.subtitle}>

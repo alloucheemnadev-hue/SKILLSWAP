@@ -2,6 +2,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
+  ActivityIndicator,
   StyleSheet,
   Text,
   TextInput,
@@ -46,13 +47,17 @@ export default function Register() {
 
       if (error) throw error;
 
+      // Cas 1 : inscription avec session immédiate
       if (data.session) {
-        router.replace('/');
-      } else {
-        setMessage(
-          'Compte créé, mais aucune session. La confirmation e-mail est encore requise.'
-        );
+        router.replace('/explore');
+        return;
       }
+
+      // Cas 2 : confirmation e-mail obligatoire
+      setMessage(
+        'Compte créé avec succès ! Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.'
+      );
+
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -62,8 +67,15 @@ export default function Register() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Créer un compte SkillSwap</Text>
 
+  <TouchableOpacity
+    onPress={() => router.replace('/')}
+    activeOpacity={0.7}
+  >
+    <Text style={styles.logo}>SkillSwap</Text>
+  </TouchableOpacity>
+
+  <Text style={styles.title}>Créer un compte SkillSwap</Text>
       <TextInput
         style={styles.input}
         placeholder="Nom complet"
@@ -97,13 +109,19 @@ export default function Register() {
         onPress={handleRegister}
         disabled={loading}
       >
-        <Text style={styles.buttonText}>
-          {loading ? 'Création...' : 'Créer mon compte'}
-        </Text>
+        {loading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.buttonText}>
+            Créer mon compte
+          </Text>
+        )}
       </TouchableOpacity>
 
       <TouchableOpacity onPress={() => router.push('/login')}>
-        <Text style={styles.link}>Déjà un compte ? Se connecter</Text>
+        <Text style={styles.link}>
+          Déjà un compte ? Se connecter
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -140,11 +158,18 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   message: {
-    color: 'red',
+    color: '#DC2626',
     marginBottom: 12,
   },
   link: {
     textAlign: 'center',
     marginTop: 20,
   },
+  logo: {
+  fontSize: 30,
+  fontWeight: 'bold',
+  color: '#2563EB',
+  textAlign: 'center',
+  marginBottom: 20,
+},
 });

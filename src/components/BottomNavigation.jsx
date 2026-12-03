@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const tabs = [
-  { name: 'Accueil', route: '/', icon: 'home-outline' },
+  { name: 'Accueil', route: '/explore', icon: 'home-outline' },
   { name: 'Explorer', route: '/explore', icon: 'search-outline' },
   { name: 'Ajouter', route: '/add-skill', icon: 'add-circle-outline' },
   { name: 'Échanges', route: '/exchanges', icon: 'swap-horizontal-outline' },
@@ -22,9 +22,9 @@ export default function BottomNavigation() {
 
         return (
           <TouchableOpacity
-            key={tab.route}
+            key={tab.name}
             style={styles.tab}
-            onPress={() => router.push(tab.route)}
+            onPress={() => router.replace(tab.route)}
           >
             <Ionicons
               name={tab.icon}
@@ -65,6 +65,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-<TouchableOpacity onPress={() => router.push('/complaints')}>
-  <Text>Réclamations</Text>
-</TouchableOpacity>

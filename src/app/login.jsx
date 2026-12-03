@@ -1,5 +1,6 @@
-import { Link, useRouter } from 'expo-router';
-import { useState } from 'react';
+
+import { Link, useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   StyleSheet,
@@ -18,6 +19,16 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+
+  // Vider les champs chaque fois que la page Login est ouverte
+  useFocusEffect(
+    useCallback(() => {
+      setEmail('');
+      setPassword('');
+      setMessage('');
+      setLoading(false);
+    }, [])
+  );
 
   const handleLogin = async () => {
     if (!email.trim() || !password) {
@@ -55,11 +66,16 @@ export default function LoginScreen() {
         );
       }
 
+      // Vider les champs après connexion
+      setEmail('');
+      setPassword('');
+
       if (profile.role === 'admin') {
         router.replace('/admin/dashboard');
       } else {
         router.replace('/explore');
       }
+
     } catch (error) {
       setMessage(error.message || 'Erreur de connexion.');
     } finally {
@@ -69,8 +85,13 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.logo}>SkillSwap</Text>
-
+      
+<TouchableOpacity
+  onPress={() => router.replace('/')}
+  activeOpacity={0.7}
+>
+  <Text style={styles.logo}>SkillSwap</Text>
+</TouchableOpacity>
       <Text style={styles.title}>Bienvenue !</Text>
 
       <Text style={styles.subtitle}>
@@ -85,6 +106,8 @@ export default function LoginScreen() {
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
+        autoComplete="off"
+        textContentType="none"
       />
 
       <TextInput
@@ -93,6 +116,8 @@ export default function LoginScreen() {
         value={password}
         onChangeText={setPassword}
         secureTextEntry
+        autoComplete="off"
+        textContentType="none"
       />
 
       <TouchableOpacity
