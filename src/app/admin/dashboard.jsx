@@ -1,16 +1,16 @@
-
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
-    ActivityIndicator,
-    Alert,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 import { supabase } from '../../services/supabase';
@@ -330,6 +330,10 @@ export default function AdminDashboard() {
   // =====================================
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.content}
@@ -704,6 +708,7 @@ export default function AdminDashboard() {
 
       </ScrollView>
     </View>
+    </SafeAreaView>
   );
 }
 
@@ -712,7 +717,10 @@ export default function AdminDashboard() {
 // =====================================
 
 const styles = StyleSheet.create({
-
+ safeArea: {
+    flex: 1,
+    backgroundColor: '#F1F5F9',
+  },
   container: {
     flex: 1,
     backgroundColor: '#F1F5F9',
@@ -1207,5 +1215,6 @@ const styles = StyleSheet.create({
     marginTop: 25,
     fontSize: 11,
   },
+
 
 });

@@ -1,15 +1,15 @@
-
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BottomNavigation from '../components/BottomNavigation';
 import { supabase } from '../services/supabase';
@@ -206,6 +206,10 @@ export default function StudentProfileScreen() {
   };
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <TouchableOpacity onPress={goBack}>
@@ -284,10 +288,20 @@ export default function StudentProfileScreen() {
 
       <BottomNavigation />
     </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: { flex: 1, backgroundColor: '#F8FAFC' },
   content: { padding: 20, paddingBottom: 30 },
   back: { color: '#2563EB', fontSize: 16, marginBottom: 20 },

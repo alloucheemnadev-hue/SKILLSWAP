@@ -1,4 +1,3 @@
-
 import { useRouter } from 'expo-router';
 import {
   ScrollView,
@@ -7,6 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const categories = [
   { icon: '💻', title: 'Programmation', description: 'Python, Java, Web...' },
@@ -19,6 +19,10 @@ export default function HomeScreen() {
   const router = useRouter();
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -207,10 +211,20 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
     </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',

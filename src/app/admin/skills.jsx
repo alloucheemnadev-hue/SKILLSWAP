@@ -1,16 +1,16 @@
-
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../../services/supabase';
 
 export default function AdminSkills() {
@@ -88,6 +88,10 @@ export default function AdminSkills() {
   }
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <TouchableOpacity onPress={() => router.replace('/admin/dashboard')}>
         <Text style={styles.back}>← Tableau de bord</Text>
@@ -173,10 +177,20 @@ export default function AdminSkills() {
         ))
       )}
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: { flex: 1, backgroundColor: '#F5F7FB' },
   content: { padding: 24, maxWidth: 1100, width: '100%', alignSelf: 'center' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },

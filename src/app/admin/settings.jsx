@@ -1,14 +1,14 @@
-
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../../services/supabase';
 
 export default function AdminSettings() {
@@ -59,6 +59,10 @@ export default function AdminSettings() {
   }
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <TouchableOpacity onPress={() => router.replace('/admin/dashboard')}>
         <Text style={styles.back}>← Retour au tableau de bord</Text>
@@ -91,10 +95,15 @@ export default function AdminSettings() {
         </TouchableOpacity>
       </View>
     </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+   safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: {
     flex: 1,
     backgroundColor: '#F5F7FB',

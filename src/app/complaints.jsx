@@ -1,15 +1,16 @@
-import BackButton from '../components/BackButton';
 import { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BackButton from '../components/BackButton';
 import BottomNavigation from '../components/BottomNavigation';
 import { supabase } from '../services/supabase';
 
@@ -100,6 +101,10 @@ export default function ComplaintsScreen() {
   };
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
             <BackButton />
@@ -194,10 +199,20 @@ export default function ComplaintsScreen() {
 
       <BottomNavigation />
     </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: {
     flex: 1,
     backgroundColor: '#F8FAFC',

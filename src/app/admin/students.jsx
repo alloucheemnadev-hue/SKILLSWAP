@@ -1,4 +1,3 @@
-
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
@@ -10,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../../services/supabase';
 
 export default function AdminStudents() {
@@ -185,6 +185,10 @@ export default function AdminStudents() {
   }
 
   return (
+     <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
@@ -342,10 +346,20 @@ export default function AdminStudents() {
         ))
       )}
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: {
     flex: 1,
     backgroundColor: '#F5F7FB',

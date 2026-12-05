@@ -1,4 +1,3 @@
-
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
@@ -9,6 +8,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { supabase } from '../services/supabase';
 
@@ -71,7 +71,7 @@ export default function LoginScreen() {
       setPassword('');
 
       if (profile.role === 'admin') {
-        router.replace('/admin/dashboard');
+        router.replace('/admin/login');
       } else {
         router.replace('/explore');
       }
@@ -84,6 +84,10 @@ export default function LoginScreen() {
   };
 
   return (
+     <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       
 <TouchableOpacity
@@ -99,26 +103,30 @@ export default function LoginScreen() {
       </Text>
 
       <TextInput
-        style={styles.input}
-        placeholder="Adresse e-mail"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoComplete="off"
-        textContentType="none"
-      />
+  style={styles.input}
+  placeholder="Adresse e-mail"
+  placeholderTextColor="#64748B"
+  value={email}
+  onChangeText={setEmail}
+  keyboardType="email-address"
+  autoCapitalize="none"
+  autoCorrect={false}
+  autoComplete="off"
+  textContentType="none"
+  underlineColorAndroid="transparent"
+/>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Mot de passe"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        autoComplete="off"
-        textContentType="none"
-      />
+<TextInput
+  style={styles.input}
+  placeholder="Mot de passe"
+  placeholderTextColor="#64748B"
+  value={password}
+  onChangeText={setPassword}
+  secureTextEntry
+  autoComplete="off"
+  textContentType="none"
+  underlineColorAndroid="transparent"
+/>
 
       <TouchableOpacity
         style={styles.button}
@@ -146,16 +154,23 @@ export default function LoginScreen() {
         </Link>
       </View>
     </View>
+  </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+
   container: {
     flex: 1,
     justifyContent: 'center',
     padding: 25,
     backgroundColor: '#F8FAFC',
   },
+
   logo: {
     fontSize: 30,
     fontWeight: 'bold',
@@ -163,25 +178,32 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 20,
   },
+
   title: {
     fontSize: 25,
     fontWeight: 'bold',
     color: '#172554',
     textAlign: 'center',
   },
+
   subtitle: {
     textAlign: 'center',
     color: '#64748B',
     marginVertical: 15,
   },
+
   input: {
+    height: 55,
     backgroundColor: '#FFFFFF',
+    color: '#172554',
+    fontSize: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#CBD5E1',
     borderRadius: 12,
-    padding: 15,
+    paddingHorizontal: 15,
     marginTop: 15,
   },
+
   button: {
     backgroundColor: '#2563EB',
     padding: 16,
@@ -189,15 +211,18 @@ const styles = StyleSheet.create({
     marginTop: 25,
     alignItems: 'center',
   },
+
   buttonText: {
     color: '#FFFFFF',
     fontWeight: 'bold',
   },
+
   message: {
     textAlign: 'center',
     color: '#DC2626',
     marginTop: 15,
   },
+
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -205,9 +230,11 @@ const styles = StyleSheet.create({
     marginTop: 25,
     gap: 5,
   },
+
   footerText: {
     color: '#475569',
   },
+
   link: {
     color: '#2563EB',
     fontWeight: 'bold',

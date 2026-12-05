@@ -1,4 +1,3 @@
-
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -9,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../services/supabase';
 
 export default function Register() {
@@ -66,6 +66,10 @@ export default function Register() {
   };
 
   return (
+     <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
 
   <TouchableOpacity
@@ -77,28 +81,32 @@ export default function Register() {
 
   <Text style={styles.title}>Créer un compte SkillSwap</Text>
       <TextInput
-        style={styles.input}
-        placeholder="Nom complet"
-        value={name}
-        onChangeText={setName}
-      />
+  style={styles.input}
+  placeholder="Nom complet"
+  placeholderTextColor="#64748B"
+  value={name}
+  onChangeText={setName}
+/>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Adresse e-mail"
-        value={email}
-        onChangeText={setEmail}
-        autoCapitalize="none"
-        keyboardType="email-address"
-      />
+<TextInput
+  style={styles.input}
+  placeholder="Adresse e-mail"
+  placeholderTextColor="#64748B"
+  value={email}
+  onChangeText={setEmail}
+  autoCapitalize="none"
+  autoCorrect={false}
+  keyboardType="email-address"
+/>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Mot de passe"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-      />
+<TextInput
+  style={styles.input}
+  placeholder="Mot de passe"
+  placeholderTextColor="#64748B"
+  value={password}
+  onChangeText={setPassword}
+  secureTextEntry
+/>
 
       {message !== '' && (
         <Text style={styles.message}>{message}</Text>
@@ -124,52 +132,70 @@ export default function Register() {
         </Text>
       </TouchableOpacity>
     </View>
+  </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+
   container: {
     flex: 1,
     justifyContent: 'center',
     padding: 25,
-    backgroundColor: '#fff',
+    backgroundColor: '#F8FAFC',
   },
+
+  logo: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#2563EB',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+
   title: {
     fontSize: 26,
     fontWeight: 'bold',
+    color: '#172554',
     marginBottom: 30,
     textAlign: 'center',
   },
+
   input: {
+    height: 55,
+    backgroundColor: '#FFFFFF',
+    color: '#172554',
+    fontSize: 16,
     borderWidth: 1,
-    borderColor: '#ddd',
-    padding: 15,
+    borderColor: '#CBD5E1',
+    paddingHorizontal: 15,
     borderRadius: 10,
     marginBottom: 15,
   },
+
   button: {
     backgroundColor: '#3157D5',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',
   },
+
   buttonText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
+
   message: {
     color: '#DC2626',
     marginBottom: 12,
   },
+
   link: {
     textAlign: 'center',
     marginTop: 20,
+    color: '#2563EB',
   },
-  logo: {
-  fontSize: 30,
-  fontWeight: 'bold',
-  color: '#2563EB',
-  textAlign: 'center',
-  marginBottom: 20,
-},
 });

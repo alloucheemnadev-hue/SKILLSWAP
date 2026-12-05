@@ -1,4 +1,3 @@
-
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
@@ -11,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BottomNavigation from '../components/BottomNavigation';
 import { supabase } from '../services/supabase';
@@ -124,6 +124,10 @@ export default function ProfileScreen() {
   }
 
   return (
+     <SafeAreaView
+    style={styles.safeArea}
+    edges={['top', 'bottom']}
+  >
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Mon profil</Text>
@@ -248,10 +252,20 @@ export default function ProfileScreen() {
 
       <BottomNavigation />
     </View>
+  </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
+
+container: {
+  flex: 1,
+  backgroundColor: '#F8FAFC',
+},
   container: {
     flex: 1,
     backgroundColor: '#F8FAFC',
